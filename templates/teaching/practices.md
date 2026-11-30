@@ -131,3 +131,25 @@ example (x : ℕ) : x = x := by {
 }
 ```
 
+## Reading a rejected proof attempt
+
+Give students the two goals `n + 0 = n` and `0 + n = n` for `n : Nat`.
+Ask them to predict which goal `rfl` will close, then try it on both.
+
+```lean
+example (n : Nat) : n + 0 = n := by
+  rfl
+
+example (n : Nat) : 0 + n = n := by
+  rfl
+```
+
+Lean defines addition recursively on the second argument, so `n + 0`
+reduces to `n`. In `0 + n` the second argument is a variable, so the
+definition alone cannot reduce it to `n`. Ask students to explain the
+error before repairing the second proof with `exact Nat.zero_add n`.
+
+Run these examples in your course project or the
+[Lean 4 web editor](https://live.lean-lang.org/).
+The [TheoremOS practice page](https://app.theoremos.top/practice.html?lang=en)
+shows the saved checks and the repair in a browser without an account.
