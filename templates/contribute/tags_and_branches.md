@@ -87,23 +87,24 @@ Mathlib.
 * Development occurs on `master`.
 * The points above about the toolchain, the version tags, and the `stable` branch of Batteries also apply to Mathlib.
 * PRs to Mathlib should be made from forks. Mathlib's `.olean` cache now works with PRs from forks.
-* Mathlib has a branch `bump/v4.X.0` for the upcoming stable release of Lean. It lives at `leanprover-community/mathlib4`.
+* Mathlib has a branch `bump/v4.X.0` for the upcoming Lean release candidate `v4.X.0-rc1`. It lives at `leanprover-community/mathlib4`.
   See [Mathlib nightly and bump branches](#mathlib-nightly-and-bump-branches) below.
 * Mathlib has no `nightly-testing` branch.
   The [`leanprover/downstream-lean4`](https://github.com/leanprover/downstream-lean4) repository adapts Mathlib to the nightly releases of Lean.
-* The `bump/v4.X.0` branch of Mathlib may use the `nightly-testing` or `bump/v4.X.0` branch of a dependency such as Batteries, as required.
+* The `bump/v4.X.0` branch of Mathlib may use the `nightly-testing`, `nightly/v4.X.0` or `bump/v4.X.0` branch of a dependency, as required.
+  Most dependencies now use `nightly/v4.X.0`, which is a bump branch without review. Batteries uses `bump/v4.X.0`.
 * The fork `leanprover-community/mathlib4-nightly-testing` holds the `nightly-testing` branch and the `nightly-testing-YYYY-MM-DD` tags
   that Mathlib used before `downstream-lean4`. It receives no new commits or tags.
 
 ### Mathlib nightly and bump branches
 
-Every month there is a new Lean release,
-and Mathlib aims to update to the new Lean release as soon as possible.
+Every month there is a new Lean release.
+Mathlib follows the release candidates as well as the stable releases, and aims to update to each of them as soon as possible.
 To make this process as smooth as possible, we follow the following procedure:
 
 * The `bump/v4.X.0` branch lives at `leanprover-community/mathlib4` and uses nightly toolchain releases of Lean.
   In other words, the `lean-toolchain` file on that branch contains something like `leanprover/lean4:nightly-2026-11-19`.
-  The version number is that of the upcoming Lean release.
+  The version number is that of the upcoming release candidate: `bump/v4.X.0` prepares `v4.X.0-rc1`.
   - This branch should always build without errors.
   - Changes to this branch are reviewed by the Mathlib maintainer team.
   - This branch is protected: only release managers and the `downstream-lean4` bot can push to it.
@@ -122,6 +123,7 @@ To make this process as smooth as possible, we follow the following procedure:
   - This PR should be reviewed by the Mathlib maintainer team to Mathlib's usual standards, and is merged with `bors r+`.
     It is the first full Mathlib review of the adaptations.
   - Only one export PR is open at a time. No new adaptations reach `bump/v4.X.0` until that PR is merged or closed.
+  - When there are no new adaptations, the bot opens no export PR. So not every merge of `master` leads to an export PR.
 * All changes reach `bump/v4.X.0` through export PRs.
   - To request a change, comment on the export PR. The fix is made in `downstream-lean4` and reaches the bump branch in the next export PR.
   - To help with adaptations, open a PR in `downstream-lean4`.
