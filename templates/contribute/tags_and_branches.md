@@ -96,7 +96,7 @@ Mathlib.
 ### Mathlib nightly and bump branches
 
 Every month there is a new Lean release,
-and Mathlib aims to migrate to the new Lean release as soon as possible.
+and Mathlib aims to update to the new Lean release as soon as possible.
 To make this process as smooth as possible, we follow the following procedure:
 
 * The `bump/v4.X.0` branch lives at `leanprover-community/mathlib4` and uses nightly toolchain releases of Lean.
@@ -130,4 +130,4 @@ To make this process as smooth as possible, we follow the following procedure:
 
 The following image shows this procedure.
 
-<img src="img/tags_and_branches.svg" alt="Overview of the branches for the migration of Mathlib to a new Lean release" width="100%"/>
+<img src="img/tags_and_branches.svg" alt="How Mathlib adapts to a new Lean release: the branches and the flow of changes between them" width="100%"/>
