@@ -125,7 +125,10 @@ To make this process as smooth as possible, we follow the following procedure:
   - Only one export PR is open at a time. No new adaptations reach `bump/v4.X.0` until that PR is merged or closed.
   - When there are no new adaptations, the bot opens no export PR. So not every merge of `master` leads to an export PR.
 * All changes reach `bump/v4.X.0` through export PRs.
-  - To request a change, comment on the export PR. The fix is made in `downstream-lean4` and reaches the bump branch in the next export PR.
+  - To request a change, open an issue or a PR in `downstream-lean4`, or ask in the "downstream-lean4 PRs" topic on Zulip.
+    The fix is made in `downstream-lean4` and reaches the bump branch in the next export PR.
+  - If a problem blocks the merge of an export PR, say so on the export PR and in that Zulip topic.
+    A maintainer then closes the export PR. After the fix, the bot opens a new one.
   - To help with adaptations, open a PR in `downstream-lean4`.
   - Do not open PRs against `bump/v4.X.0`: the next export PR would revert them.
   - PRs to `master` are unaffected. `master` reaches the bump branch automatically.
