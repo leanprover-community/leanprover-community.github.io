@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" role="img" aria-labelledby="title desc" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 600" width="1400" height="600" role="img" aria-labelledby="title desc" font-family="Helvetica, Arial, sans-serif">
   <title id="title">How Mathlib adapts to a new Lean release</title>
-  <desc id="desc">Lean nightly releases go to downstream-lean4, which builds Mathlib against each of them. After a successful build, a bot merges master into the bump branch of Mathlib and opens an export PR against the bump branch. When the first release candidate is released, the bump branch is merged into master.</desc>
+  <desc id="desc">Lean nightly releases go to downstream-lean4, which builds Mathlib against each of them. After a successful build, a bot merges master into the bump branch of Mathlib and opens an export PR against the bump branch. When the first release candidate is released, the bump branch is merged into master, and a new bump branch starts from master. A later release candidate or the stable release needs only a toolchain PR into master.</desc>
   <defs>
     <marker id="a-lean" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
     <marker id="a-down" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker>
@@ -8,7 +8,7 @@
     <marker id="a-master" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker>
   </defs>
 
-  <rect width="1200" height="600" fill="#ffffff"/>
+  <rect width="1400" height="600" fill="#ffffff"/>
 
   <!-- Legend -->
   <g font-size="15">
@@ -32,10 +32,11 @@
 
   <!-- Branch lines -->
   <g stroke-width="3" fill="none">
-    <line x1="290" y1="90" x2="1170" y2="90" stroke="#57606a" marker-end="url(#a-lean)"/>
-    <line x1="290" y1="210" x2="1170" y2="210" stroke="#8250df" marker-end="url(#a-down)"/>
-    <line x1="290" y1="350" x2="1170" y2="350" stroke="#0969da" marker-end="url(#a-bump)"/>
-    <line x1="290" y1="480" x2="1170" y2="480" stroke="#1a7f37" marker-end="url(#a-master)"/>
+    <line x1="290" y1="90" x2="1370" y2="90" stroke="#57606a" marker-end="url(#a-lean)"/>
+    <line x1="290" y1="210" x2="1370" y2="210" stroke="#8250df" marker-end="url(#a-down)"/>
+    <line x1="290" y1="350" x2="1006" y2="350" stroke="#0969da"/>
+    <line x1="1196" y1="350" x2="1370" y2="350" stroke="#0969da" marker-end="url(#a-bump)"/>
+    <line x1="290" y1="480" x2="1370" y2="480" stroke="#1a7f37" marker-end="url(#a-master)"/>
   </g>
 
   <!-- Lean nightly toolchains go to downstream-lean4 -->
@@ -59,9 +60,12 @@
   <!-- The bump branch is merged into master -->
   <line x1="1010" y1="357" x2="1082" y2="471" stroke="#0969da" stroke-width="2" fill="none" marker-end="url(#a-bump)"/>
 
+  <!-- The next bump branch starts from master -->
+  <line x1="1148" y1="473" x2="1190" y2="360" stroke="#1a7f37" stroke-width="2" fill="none" marker-end="url(#a-master)"/>
+
   <!-- Commits -->
   <g fill="#57606a">
-    <circle cx="340" cy="90" r="7"/><circle cx="650" cy="90" r="7"/><circle cx="1000" cy="90" r="7"/>
+    <circle cx="340" cy="90" r="7"/><circle cx="650" cy="90" r="7"/><circle cx="1000" cy="90" r="7"/><circle cx="1300" cy="90" r="7"/>
   </g>
   <g fill="#8250df">
     <circle cx="380" cy="210" r="7"/><circle cx="430" cy="210" r="7"/><circle cx="480" cy="210" r="7"/>
@@ -70,12 +74,12 @@
   <g fill="#0969da">
     <circle cx="540" cy="350" r="7"/><circle cx="598" cy="350" r="7"/>
     <circle cx="850" cy="350" r="7"/><circle cx="908" cy="350" r="7"/>
-    <circle cx="1006" cy="350" r="7"/>
+    <circle cx="1006" cy="350" r="7"/><circle cx="1196" cy="350" r="7"/>
   </g>
   <g fill="#1a7f37">
     <circle cx="330" cy="480" r="7"/><circle cx="410" cy="480" r="7"/><circle cx="498" cy="480" r="7"/>
     <circle cx="640" cy="480" r="7"/><circle cx="720" cy="480" r="7"/><circle cx="808" cy="480" r="7"/>
-    <circle cx="960" cy="480" r="7"/><circle cx="1088" cy="480" r="7"/>
+    <circle cx="960" cy="480" r="7"/><circle cx="1088" cy="480" r="7"/><circle cx="1146" cy="480" r="7"/><circle cx="1300" cy="480" r="7"/>
   </g>
 
   <!-- Labels -->
@@ -83,6 +87,7 @@
     <text x="296" y="70">nightly-YYYY-MM-DD</text>
     <text x="650" y="70" text-anchor="middle">next nightly</text>
     <text x="1000" y="70" text-anchor="middle">v4.X.0-rc1</text>
+    <text x="1300" y="70" text-anchor="middle">v4.X.0</text>
   </g>
   <g font-size="14">
     <text x="394" y="190" fill="#8250df">fixes, then a successful build</text>
@@ -97,13 +102,19 @@
       <tspan x="506" dy="18">master</tspan>
     </text>
 
-    <text x="1064" y="404" fill="#0969da">
-      <tspan x="1064" dy="0">merged into master</tspan>
-      <tspan x="1064" dy="18">at the first rc</tspan>
+    <text y="404" text-anchor="end" fill="#0969da">
+      <tspan x="1030" dy="0">merged into master</tspan>
+      <tspan x="1030" dy="18">at the first rc</tspan>
     </text>
 
+    <text x="1210" y="330" fill="#0969da" font-family="Menlo, Consolas, monospace">bump/v4.(X+1).0</text>
+    <text x="1210" y="376" fill="#0969da">starts from master</text>
+
+    <text x="1300" y="456" text-anchor="middle" fill="#1a7f37">toolchain PR</text>
+
     <text x="1088" y="508" text-anchor="middle" fill="#1a7f37" font-family="Menlo, Consolas, monospace">v4.X.0-rc1</text>
+    <text x="1300" y="508" text-anchor="middle" fill="#1a7f37" font-family="Menlo, Consolas, monospace">v4.X.0</text>
   </g>
 
-  <text x="735" y="580" text-anchor="middle" font-size="20" fill="#24292f">How Mathlib adapts to a new Lean release</text>
+  <text x="835" y="580" text-anchor="middle" font-size="20" fill="#24292f">How Mathlib adapts to a new Lean release</text>
 </svg>
