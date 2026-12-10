@@ -101,20 +101,30 @@ To make this process as smooth as possible, we follow the following procedure:
 
 * The `bump/v4.X.0` branch lives at `leanprover-community/mathlib4` and uses nightly toolchain releases of Lean.
   In other words, the `lean-toolchain` file on that branch contains something like `leanprover/lean4:nightly-2026-11-19`.
+  The version number is that of the upcoming Lean release.
   - This branch should always build without errors.
   - Changes to this branch are reviewed by the Mathlib maintainer team.
-  - This branch is protected: only Mathlib maintainers and certain bots can push to it.
+  - This branch is protected: only release managers and the `downstream-lean4` bot can push to it.
   - The purpose of this branch is to prepare a parallel version of Mathlib's `master` branch that builds on the upcoming version of Lean.
-    Once that version is released, the `bump/v4.X.0` branch is merged into `master`.
-    This merge is essentially atomic, since the diff has already been reviewed via the adaptation PRs. (See below.)
-* Adaptations to changes in the nightly toolchain releases of Lean are developed in `leanprover/downstream-lean4`.
-  The `downstream-lean4` bot opens an "adaptation PR" against `bump/v4.X.0` with these adaptations.
-  - The title of this PR is `chore: downstream-lean4 adaptations for nightly-YYYY-MM-DD`. The PR also updates the `lean-toolchain` file to that nightly release.
-  - This PR should be reviewed by the Mathlib maintainer team, and is merged like any other Mathlib PR.
-  - The bot opens no new adaptation PR while one is open. If the open PR becomes outdated, close it, and the bot opens a new one.
-* Over the course of the Lean release cycle (i.e., a month), `bump/v4.X.0` accumulates adaptations to the future Lean release.
-  - But `master` also accumulates thousands of lines of changes.
-  - Hence the `downstream-lean4` bot merges `master` into `bump/v4.X.0` on a regular basis.
+    Once the first release candidate of that version is released, the `bump/v4.X.0` branch is merged into `master`.
+    This merge is essentially atomic, since the diff has already been reviewed via the export PRs. (See below.)
+* [`leanprover/downstream-lean4`](https://github.com/leanprover/downstream-lean4) builds Mathlib against each nightly release of Lean.
+  Adaptations to changes in Lean are developed there.
+* When `downstream-lean4` has a successful Mathlib build, its bot merges `master` into `bump/v4.X.0`.
+  It then opens an "export PR" against `bump/v4.X.0` with the accumulated adaptations.
+  - The title of this PR is `chore: downstream-lean4 adaptations for nightly-YYYY-MM-DD`.
+    Its diff contains only the adaptations, the toolchain update, and the dependency update.
+  - A bot posts each new export PR in the
+    ["downstream-lean4 PRs" topic](https://leanprover.zulipchat.com/#narrow/channel/595625-nightly-testing-mathlib/topic/downstream-lean4.20PRs)
+    of the `nightly-testing-mathlib` channel on Zulip.
+  - This PR should be reviewed by the Mathlib maintainer team to Mathlib's usual standards, and is merged with `bors r+`.
+    It is the first full Mathlib review of the adaptations.
+  - Only one export PR is open at a time. No new adaptations reach `bump/v4.X.0` until that PR is merged or closed.
+* All changes reach `bump/v4.X.0` through export PRs.
+  - To request a change, comment on the export PR. The fix is made in `downstream-lean4` and reaches the bump branch in the next export PR.
+  - To help with adaptations, open a PR in `downstream-lean4`.
+  - Do not open PRs against `bump/v4.X.0`: the next export PR would revert them.
+  - PRs to `master` are unaffected. `master` reaches the bump branch automatically.
 * Mathlib's daily CI checks also run on the newest commit of `bump/v4.X.0` that has a successful build.
   The results are posted in the [`nightly-testing-mathlib` channel](https://leanprover.zulipchat.com/#narrow/channel/595625-nightly-testing-mathlib) on Zulip.
 
