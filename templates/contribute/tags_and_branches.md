@@ -128,7 +128,7 @@ To make this process as smooth as possible, we follow the following procedure:
 * When the first release candidate `v4.X.0-rc1` is released, a PR into `master` merges `bump/v4.X.0` and updates the toolchain.
   After this merge, a new `bump/v4.X+1.0` branch is created from `master`.
 * A later release candidate and the stable release `v4.X.0` do not use a bump branch.
-  For each of them, a PR into `master` updates the toolchain.
+  For each of them, a PR from a new branch of `master` updates the toolchain.
 * Mathlib's daily CI checks also run on the newest commit of `bump/v4.X.0` that has a successful build.
   The results are posted in the [`nightly-testing-mathlib` channel](https://leanprover.zulipchat.com/#narrow/channel/595625-nightly-testing-mathlib) on Zulip.
 
