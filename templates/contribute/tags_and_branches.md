@@ -89,12 +89,12 @@ Mathlib.
 * PRs to Mathlib should be made from forks. Mathlib's `.olean` cache now works with PRs from forks.
 * Mathlib has a branch `bump/v4.X.0` for the upcoming Lean release candidate `v4.X.0-rc1`. It lives at `leanprover-community/mathlib4`.
   See [Mathlib nightly and bump branches](#mathlib-nightly-and-bump-branches) below.
-* Mathlib has no `nightly-testing` branch.
-  The [`leanprover/downstream-lean4`](https://github.com/leanprover/downstream-lean4) repository adapts Mathlib to the nightly releases of Lean.
+* The [`leanprover/downstream-lean4`](https://github.com/leanprover/downstream-lean4) repository adapts Mathlib to the nightly releases of Lean.
+  It replaces the `nightly-testing` branch of Mathlib.
 * The `bump/v4.X.0` branch of Mathlib may use the `nightly-testing`, `nightly/v4.X.0` or `bump/v4.X.0` branch of a dependency, as required.
   Most dependencies now use `nightly/v4.X.0`, which is a bump branch without review. Batteries uses `bump/v4.X.0`.
 * The fork `leanprover-community/mathlib4-nightly-testing` holds the `nightly-testing` branch and the `nightly-testing-YYYY-MM-DD` tags
-  that Mathlib used before `downstream-lean4`. It receives no new commits or tags.
+  that Mathlib used before `downstream-lean4`. The fork is archived.
 
 ### Mathlib nightly and bump branches
 
@@ -124,8 +124,8 @@ To make this process as smooth as possible, we follow the following procedure:
     of the `nightly-testing-mathlib` channel on Zulip.
   - This PR should be reviewed by the Mathlib maintainer team to Mathlib's usual standards, and is merged with `bors r+`.
     It is the first full Mathlib review of the adaptations.
-  - Only one export PR is open at a time. No new adaptations reach `bump/v4.X.0` until that PR is merged or closed.
-  - When there are no new adaptations, the bot opens no export PR. So not every merge of `master` leads to an export PR.
+  - Only one export PR is open at a time. New adaptations reach `bump/v4.X.0` only after that PR is merged or closed.
+  - If there aren't any new adaptations, the bot doesn't open an export PR. So not every merge of `master` leads to an export PR.
 * All changes reach `bump/v4.X.0` through export PRs.
   - To request a change, open an issue or a PR in `downstream-lean4`, or ask in the "downstream-lean4 PRs" topic on Zulip.
     The fix is made in `downstream-lean4` and reaches the bump branch in the next export PR.
