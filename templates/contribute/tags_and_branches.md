@@ -128,7 +128,6 @@ To make this process as smooth as possible, we follow the following procedure:
 * Mathlib's daily CI checks also run on the newest commit of `bump/v4.X.0` that has a successful build.
   The results are posted in the [`nightly-testing-mathlib` channel](https://leanprover.zulipchat.com/#narrow/channel/595625-nightly-testing-mathlib) on Zulip.
 
-The following image is outdated: it still contains references to the obsolete `lean-pr-testing-NNNN` branches
-and to the `nightly-testing` branch of Mathlib.
-The `leanprover/downstream-lean4` repository has replaced both for Mathlib.
-<img src="img/tags_and_branches.png" alt="Overview of branches at Mathlib/Batteries" width="80%"/>
+The following image shows this procedure.
+
+<img src="img/tags_and_branches.svg" alt="Overview of the branches for the migration of Mathlib to a new Lean release" width="100%"/>
