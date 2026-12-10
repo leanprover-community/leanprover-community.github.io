@@ -79,6 +79,8 @@ Mathlib.
 * When it is time to update Batteries to a new Lean rc1,
   *hopefully* all that is required is to make a new PR
   consisting of squash merging `bump/v4.X.0` to `main`.
+* Each Batteries PR gets a draft Mathlib PR that tests Mathlib against it.
+  See [Mathlib Adaptations](https://github.com/leanprover-community/batteries#mathlib-adaptations) in the Batteries README.
 
 ### `leanprover-community/mathlib4` (aka 'Mathlib')
 
