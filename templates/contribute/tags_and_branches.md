@@ -114,7 +114,6 @@ To make this process as smooth as possible, we follow the following procedure:
 * [`leanprover/downstream-lean4`](https://github.com/leanprover/downstream-lean4) builds Mathlib against each nightly release of Lean.
   Adaptations to changes in Lean are developed there.
   `downstream-lean4` keeps its copy of Mathlib up to date with Mathlib's `master`, so the adaptations apply to current Mathlib.
-  The diagram below leaves out this update.
 * When `downstream-lean4` has a successful Mathlib build, its bot merges `master` into `bump/v4.X.0`.
   It then opens an "export PR" against `bump/v4.X.0` with the accumulated adaptations.
   - The title of this PR is `chore: downstream-lean4 adaptations for nightly-YYYY-MM-DD`.
