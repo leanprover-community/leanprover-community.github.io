@@ -1,4 +1,9 @@
-"""Separate Mathlib's theorem catalogue from website-owned external formalizations."""
+"""Data for the 100 theorems page.
+
+Mathlib's catalogue lists only the theorems proved in Mathlib. Formalizations of the
+remaining theorems in other Lean projects are listed in a data file owned by this website,
+and the page shows the two lists separately while counting their union.
+"""
 
 from collections.abc import Mapping
 from dataclasses import dataclass
