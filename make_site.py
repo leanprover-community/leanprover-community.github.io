@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import dataclasses
 from enum import Enum, auto
 from pathlib import Path
 import shutil
@@ -382,7 +383,11 @@ def download_N_theorems(kind: NTheorems) -> dict:
     if DOWNLOAD or (kind == NTheorems.Hundred and (DATA/fname).exists()):
         download(f'https://leanprover-community.github.io/mathlib4_docs/{fname}', DATA/fname)
         with (DATA/fname).open('r', encoding='utf-8') as h_file:
-            n_theorems = [Type(thm, **content) for (thm, content) in yaml.safe_load(h_file).items()]
+            # Read only the fields this site uses, so that new fields in Mathlib's data files
+            # cannot break the build.
+            known = {f.name for f in dataclasses.fields(Type)}
+            n_theorems = [Type(thm, **{k: v for k, v in content.items() if k in known})
+                          for (thm, content) in yaml.safe_load(h_file).items()]
             theorems = []
             for h in n_theorems:
                 assert not (h.decl and h.decls)

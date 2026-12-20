@@ -13,8 +13,9 @@ from urllib.parse import urlsplit
 import yaml
 
 
-# Keep in sync with scripts/yaml_check.py in Mathlib, except for legacy links:
-# deployed documentation can lag behind the removal of external metadata there.
+# The fields of Mathlib's `100.yaml` (see scripts/yaml_check.py there) that this site reads;
+# `make_site.py` ignores any others. `authors` and `links` stay because deployed documentation
+# can lag behind the removal of external metadata from Mathlib.
 @dataclass
 class HundredTheorem:
     number: int
