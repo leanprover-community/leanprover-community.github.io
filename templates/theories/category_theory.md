@@ -1,4 +1,4 @@
-<div class="alert alert-warning"><b>These pages are out of date.</b> See the <a href="https://github.com/leanprover-community/mathlib-phrasebook/">mathlib phrasebook</a> instead.</div>
+<div class="alert alert-warning"><b>These pages are out of date.</b> See the <a href="https://leanprover-community.github.io/mathlib-phrasebook/Category-theory/#Mathlib-Phrasebook--Category-theory">mathlib phrasebook</a> instead.</div>
 
 # Maths in Lean: category theory
 

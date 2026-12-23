@@ -1,4 +1,4 @@
-<div class="alert alert-warning"><b>These pages are out of date.</b> See the <a href="https://github.com/leanprover-community/mathlib-phrasebook/">mathlib phrasebook</a> instead.</div>
+<div class="alert alert-warning"><b>These pages are out of date.</b> See the <a href="https://leanprover-community.github.io/mathlib-phrasebook/Topological-spaces">mathlib phrasebook</a> instead.</div>
 
 # Maths in Lean: Topological, uniform and metric spaces
 
