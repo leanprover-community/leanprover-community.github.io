@@ -64,6 +64,13 @@ doing Lean exercises on the fly:
 If you want something more focused on Lean itself than on using Lean, then you
 can read the [reference manual](https://lean-lang.org/doc/reference/latest/) ([old manual](https://lean-lang.org/lean4/doc/)).
 
+## Video courses
+
+* [Lean 4 from Scratch](https://www.youtube.com/playlist?list=PLDYDbr2AVILY) by Jannes Stubbemann
+  is a course of 29 short videos for people who have never used Lean or written code.
+  Its [exercises](https://github.com/stubbi/lean-4-from-scratch) open in the Lean playground.
+  The presenter is an AI avatar, and the scripts and proofs were drafted with AI and reviewed by the author.
+
 ## (Meta)-programming and tactic writing
 
 * If you are interested in Lean as a programming language then you should read
